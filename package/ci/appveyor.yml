@@ -2,115 +2,116 @@ clone_depth: 1
 
 environment:
   matrix:
-  - TARGET: desktop
+  - APPVEYOR_JOB_NAME: windows-msvc2015
+    TARGET: desktop
     COMPILER: msvc
     PLATFORM: x64
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2015
-    APPVEYOR_JOB_NAME: windows-msvc2015
     ENABLE_BULLET: ON
     # MSVC 2015 fails spectacularly when building it. Don't care.
     ENABLE_YOGA: OFF
-  - TARGET: desktop
+  - APPVEYOR_JOB_NAME: windows-msvc2017
+    TARGET: desktop
     COMPILER: msvc
     PLATFORM: x64
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2017
-    APPVEYOR_JOB_NAME: windows-msvc2017
     ENABLE_BULLET: ON
     ENABLE_YOGA: ON
-  - TARGET: desktop
+  - APPVEYOR_JOB_NAME: windows-msvc2019
+    TARGET: desktop
     COMPILER: msvc
     PLATFORM: x64
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2019
-    APPVEYOR_JOB_NAME: windows-msvc2019
     ENABLE_BULLET: ON
     ENABLE_YOGA: ON
-  - TARGET: desktop
+  - APPVEYOR_JOB_NAME: windows-msvc2022
+    TARGET: desktop
     COMPILER: msvc
     PLATFORM: x64
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
-    APPVEYOR_JOB_NAME: windows-msvc2022
     ENABLE_BULLET: ON
     ENABLE_YOGA: ON
-  - TARGET: desktop
+  - APPVEYOR_JOB_NAME: windows-static-msvc2019
+    TARGET: desktop
     COMPILER: msvc
     PLATFORM: x64
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2019
-    APPVEYOR_JOB_NAME: windows-static-msvc2019
     BUILD_STATIC: ON
     ENABLE_BULLET: ON
-  - TARGET: desktop
+  - APPVEYOR_JOB_NAME: windows-static-msvc2022
+    TARGET: desktop
     COMPILER: msvc
     PLATFORM: x64
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
-    APPVEYOR_JOB_NAME: windows-static-msvc2022
     BUILD_STATIC: ON
     ENABLE_BULLET: ON
-  - TARGET: desktop
+  - APPVEYOR_JOB_NAME: windows-msvc2019-clang
+    TARGET: desktop
     COMPILER: msvc-clang
     PLATFORM: x64
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2019
-    APPVEYOR_JOB_NAME: windows-msvc2019-clang
     # 2.86.1 doesn't build on clang-cl
     ENABLE_BULLET: OFF
     ENABLE_YOGA: ON
   # This one collects code coverage using Clang's --coverage and grcov
-  - TARGET: desktop
+  - APPVEYOR_JOB_NAME: windows-msvc2022-clang
+    TARGET: desktop
     COMPILER: msvc-clang
     PLATFORM: x64
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
-    APPVEYOR_JOB_NAME: windows-msvc2022-clang
     # 2.86.1 doesn't build on clang-cl
     ENABLE_BULLET: OFF
     ENABLE_YOGA: ON
-  - TARGET: desktop
+  - APPVEYOR_JOB_NAME: windows-conforming-msvc2019
+    TARGET: desktop
     COMPILER: msvc
     PLATFORM: x64
     # Same reasoning as in Corrade for /EHsc
     COMPILER_EXTRA: -DCMAKE_CXX_FLAGS="/permissive- /EHsc" -DCORRADE_MSVC_COMPATIBILITY=OFF
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2019
-    APPVEYOR_JOB_NAME: windows-conforming-msvc2019
     ENABLE_BULLET: ON
     ENABLE_YOGA: ON
-  - TARGET: desktop
+  - APPVEYOR_JOB_NAME: windows-conforming-msvc2022
+    TARGET: desktop
     COMPILER: msvc
     PLATFORM: x64
     # Not playing with fire and using /EHsc on 2022 as well
     COMPILER_EXTRA: -DCMAKE_CXX_FLAGS="/permissive- /EHsc" -DCORRADE_MSVC_COMPATIBILITY=OFF
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
-    APPVEYOR_JOB_NAME: windows-conforming-msvc2022
     ENABLE_BULLET: ON
     ENABLE_YOGA: ON
   # This one collects code coverage using GCC's --coverage and grcov
-  - TARGET: desktop
+  - APPVEYOR_JOB_NAME: windows-mingw
+    TARGET: desktop
     COMPILER: mingw
     PLATFORM: x64 # Needed for GLFW download
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2017
-    APPVEYOR_JOB_NAME: windows-mingw
-  - TARGET: desktop-gles
+  - APPVEYOR_JOB_NAME: windows-gles2-msvc2019
+    TARGET: desktop-gles
     COMPILER: msvc
     PLATFORM: x64 # Needed for GLFW download
     TARGET_GLES2: ON
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2019
-    APPVEYOR_JOB_NAME: windows-gles2-msvc2019
-  - TARGET: desktop-gles
+  - APPVEYOR_JOB_NAME: windows-gles2-msvc2022
+    TARGET: desktop-gles
     COMPILER: msvc
     PLATFORM: x64 # Needed for GLFW download
     TARGET_GLES2: ON
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
-    APPVEYOR_JOB_NAME: windows-gles2-msvc2022
-  - TARGET: desktop-gles
+  - APPVEYOR_JOB_NAME: windows-gles3-msvc2019
+    TARGET: desktop-gles
     COMPILER: msvc
     PLATFORM: x64 # Needed for GLFW download
     TARGET_GLES2: OFF
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2019
-    APPVEYOR_JOB_NAME: windows-gles3-msvc2019
-  - TARGET: desktop-gles
+  - APPVEYOR_JOB_NAME: windows-gles3-msvc2022
+    TARGET: desktop-gles
     COMPILER: msvc
     PLATFORM: x64 # Needed for GLFW download
     TARGET_GLES2: OFF
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
-    APPVEYOR_JOB_NAME: windows-gles3-msvc2022
-  - TARGET: rt
+  - APPVEYOR_JOB_NAME: windows-rt-gles3-msvc2017
+    TARGET: rt
     # This actually isn't needed anywhere, but without this the %COMPILE:~0,4%
     # expressions cause a "The syntax of the command is incorrect." sometimes
     # but not in all cases. What the fuck, cmd.exe.
@@ -118,7 +119,6 @@ environment:
     PLATFORM: x64 # Needed for GLFW download
     TARGET_GLES2: OFF
     APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2017
-    APPVEYOR_JOB_NAME: windows-rt-gles3-msvc2017
 
 install:
 # Ninja. `cinst ninja` started 503ing in late November 2019 and wasn't really
